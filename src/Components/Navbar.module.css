@@ -3,9 +3,9 @@
     position: sticky;
     align-items: center;
     justify-content: space-between;
-    padding: 16px 40px;
+    padding: 0 16px; /* same side padding as the page content: the logo lines up with it */
     top: 0;
-    height: 90px;
+    height: 72px;
     width: 100%;
     background: var(--surface);
     border-bottom: 1.5px solid var(--border-strong);
@@ -20,12 +20,10 @@
     text-decoration: none;
 }
 
-.logo img {
+.logoImg {
     display: block;
-    height: 11vh;
-    width: auto;
-    max-width: 100%;
-    object-fit: contain;
+    height: 52px; /* fixed size: it no longer follows the window height (it used to be 11vh) */
+    width: auto;  /* the width/height attributes in the JSX keep the proportions */
 }
 
 .burger {
@@ -40,6 +38,7 @@
     border: none;
     cursor: pointer;
     padding: 0;
+    margin-right: -10px; /* the 24px icon sits in a 44px tap area: this lines the icon up with the page edge */
 }
 
 .burger span {
@@ -93,9 +92,23 @@
 /* ---- Desktop (769px and up): no burger, menu is a plain row ----
    Everything the phone menu needs for the dropdown is switched off here. */
 
+@media (min-width: 561px) {
+    .navbar {
+        padding: 0 20px;
+    }
+}
+
 @media (min-width: 769px) {
+    .navbar {
+        height: 84px;
+    }
+
+    .logoImg {
+        height: 64px;
+    }
+
     .logo img {
-        height: 17vh;
+        height: 12vh;
     }
 
     .burger {

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import styles from './Navbar.module.css'
-import logo from "../Data/SUJ_logo_nobg.png";
+import logo from "../assets/logo.png";
 
 function Navbar() {
     const [isOpen, setIsOpen] = useState(false)
@@ -9,7 +9,7 @@ function Navbar() {
     return (
         <nav className={styles.navbar}>
             <Link to="/" className={styles.logo}>
-                <img src={logo} alt="logo"/>
+                <img className={styles.logoImg} src={logo} alt="Sunway Judo Club, home" width={148} height={256} />
             </Link>
 
             <button
