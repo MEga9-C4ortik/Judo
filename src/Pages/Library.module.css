@@ -14,7 +14,7 @@
 .controls {
     display: flex;
     flex-direction: column;
-    padding: 16px 8px 0;
+    padding: 16px 10px 0;
     margin: 10px 0;
     width: 100%;
     gap: 20px;
