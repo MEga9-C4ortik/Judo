@@ -82,6 +82,32 @@ function Library() {
     return (
         <>
             <div className={styles.controls}>
+                <div className={styles.topRow}>
+
+                    {/* Belt filter aka buttons for belts */}
+                    <div className={styles.beltControls}>
+                        <BeltFilter
+                            beltIndex={beltIndex}
+                            onBeltChange={setBeltIndex}
+                            includeLower={includeLower}
+                            onIncludeLowerChange={setIncludeLower}
+                            count={filtered.length}
+                            searching={searching}
+                        />
+                    </div>
+
+                    {/* query */}
+                    <input
+                        className={styles.search}
+                        type="text"
+                        placeholder="Search technique..."
+                        aria-label="Search techniques"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                    />
+                </div>
+
+                {/* Filters like categories, families(in suture?)*/}
                 <div className={styles.filters}>
                     <button
                         className={selectedCategory === "" ? styles.active : styles.btn}
@@ -102,28 +128,7 @@ function Library() {
                         </button>
                     )}
                 </div>
-
-                {/* query */}
-                <input
-                    className={styles.search}
-                    type="text"
-                    placeholder="Search technique..."
-                    aria-label="Search techniques"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                />
             </div>
-
-            {/* Belt filter aka buttons for belts */}
-            <BeltFilter
-                beltIndex={beltIndex}
-                onBeltChange={setBeltIndex}
-                includeLower={includeLower}
-                onIncludeLowerChange={setIncludeLower}
-                count={filtered.length}
-                searching={searching}
-            />
-
 
             {/* main content aka library with technique items */}
             <div className={styles.Library}>
