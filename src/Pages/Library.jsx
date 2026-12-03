@@ -1,5 +1,5 @@
 import {useState, useEffect} from "react";
-import techniques from "../Data/techniques.json";
+import techniques from "../Data/techniques-v3.json";
 import { BELTS } from "../Data/belts.js";
 import styles from "./Library.module.css"
 import BeltFilter from "../Components/BeltFilter.jsx";
