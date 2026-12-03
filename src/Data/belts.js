@@ -1,4 +1,5 @@
 export const BELTS = [
+    { name: "White", kanji: "白" },
     { name: "Yellow", kanji: "黄" },
     { name: "Orange", kanji: "橙" },
     { name: "Green", kanji: "緑" },

@@ -14,13 +14,13 @@ function Library() {
         try {
             const saved = localStorage.getItem("beltInd");
             const parsed = saved ? JSON.parse(saved) : null;
-            //range of beltIndex 0-5 (yellow-black)
+            //range of beltIndex 0-6 (white-black)
             return typeof parsed === "number" && parsed >= 0 && parsed < BELTS.length
                 ? parsed
-                : 5;
+                : BELTS.length - 1;
         } catch (e) {
             console.log("Error-BeltIndex Local storage: " + e);
-            return 5;
+            return BELTS.length - 1;
         }
     });
     const [includeLower, setIncludeLower] = useState(() => {

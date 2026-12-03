@@ -7,7 +7,7 @@ import process from 'node:process'
 
 const techniques = JSON.parse(readFileSync(new URL('../src/Data/techniques.json', import.meta.url), 'utf8'))
 
-const ORDER = ['Yellow', 'Orange', 'Green', 'Blue', 'Brown', 'Black']
+const ORDER = ['White', 'Yellow', 'Orange', 'Green', 'Blue', 'Brown', 'Black']
 const norm = (s) => s.toLowerCase().replace(/[\s-]/g, '')
 const rank = (t) => ORDER.indexOf(t.beltLvl) // -1 = not one of the six belts: hidden everywhere
 const visible = techniques.filter((t) => rank(t) !== -1)
