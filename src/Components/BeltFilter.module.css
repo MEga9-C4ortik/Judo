@@ -4,7 +4,6 @@
    so a 3D / shadow / pressed look can be added later in CSS only. */
 
 .filter {
-    padding: 0 16px;
     margin: 0 0 8px;
 }
 
@@ -41,6 +40,7 @@
 }
 
 /* Belt colour, and the text colour that stays readable on it */
+.belt[data-belt="White"] { --belt: var(--belts-white); --on-belt: var(--text); }
 .belt[data-belt="Yellow"] { --belt: var(--belts-yellow); --on-belt: var(--text); }
 .belt[data-belt="Orange"] { --belt: var(--belts-orange); --on-belt: var(--text); }
 .belt[data-belt="Green"]  { --belt: var(--belts-green);  --on-belt: var(--text); }

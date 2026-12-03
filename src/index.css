@@ -21,6 +21,11 @@
   --accent-ring: rgba(192, 57, 43, 0.15);
   --shadow: rgba(0, 0, 0, 0.3);
 
+  --belts-white: #ffffff;
+  --belts-white-bg: rgba(255, 255, 255, 1);
+  --belts-white-border: rgba(189,195,199,0.7);
+  --belts-white-text: #34495e;
+  
   --belts-yellow: #f4d03f;
   --belts-yellow-bg: rgba(244,208,63,0.18);
   --belts-yellow-border: rgba(244,208,63,0.6);

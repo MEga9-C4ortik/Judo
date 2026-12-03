@@ -14,7 +14,7 @@
 .controls {
     display: flex;
     flex-direction: column;
-    padding: 16px 16px 0;
+    padding: 16px 8px 0;
     margin: 10px 0;
     width: 100%;
     gap: 20px;
@@ -26,11 +26,6 @@
     flex-direction: column;
     gap: 20px;
     width: 100%;
-}
-
-.beltControls {
-    width: 100%;
-    min-width: 0;
 }
 
 .search {
@@ -55,7 +50,6 @@
 .filters {
     display: flex;
     align-items: center;
-    gap: 8px;
     flex-wrap: nowrap;
     overflow-x: auto;
     border-bottom: 1px solid var(--divider);
@@ -64,9 +58,7 @@
 .btn {
     flex: 0 0 auto;
     min-height: 44px;
-    padding: 6px 16px;
-    border-radius: 999px;
-    border: 1px solid var(--accent-border);
+    border: 0 solid transparent;
     background: transparent;
     color: var(--text-muted);
     font-size: 17px;
@@ -78,10 +70,9 @@
     flex: 0 0 auto;
     min-height: 44px;
     padding: 6px 16px;
-    border-radius: 999px;
-    border: 1px solid var(--accent);
-    background: var(--accent);
-    color: var(--on-accent);
+    border: 0 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
     font-size: 17px;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -89,13 +80,11 @@
 
 @media (hover: hover) {
     .btn:hover {
-        border-color: var(--accent);
         color: var(--accent);
     }
 }
 
 .btn:active {
-    border-color: var(--accent);
     color: var(--accent);
 }
 
@@ -123,11 +112,6 @@
 @media (min-width: 561px) {
     .Library {
         padding: 0 20px;
-    }
-
-    .controls {
-        padding: 24px 20px 0;
-        gap: 24px;
     }
 
     .topRow {

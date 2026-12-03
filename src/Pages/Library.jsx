@@ -83,7 +83,6 @@ function Library() {
         <>
             <div className={styles.controls}>
                 <div className={styles.topRow}>
-
                     {/* Belt filter aka buttons for belts */}
                     <div className={styles.beltControls}>
                         <BeltFilter
