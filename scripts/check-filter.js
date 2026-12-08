@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs'
 import process from 'node:process'
 
-const techniques = JSON.parse(readFileSync(new URL('../src/Data/techniques.json', import.meta.url), 'utf8'))
+const techniques = JSON.parse(readFileSync(new URL('../src/Data/techniques-v4.json', import.meta.url), 'utf8'))
 
 // Independent oracle: when you add a belt to src/Data/belts.js, add it here too (lowest rank first).
 const ORDER = ['White', 'Yellow', 'Orange', 'Green', 'Blue', 'Brown', 'Black']
