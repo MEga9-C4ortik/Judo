@@ -9,7 +9,7 @@
 
 .ribbon {
     display: flex;
-    gap: 6px;
+    gap: 4px; /* seven keys have to fit into 328px */
     padding-bottom: 4px; /* room for the 3px shadow under the keys */
 }
 
@@ -33,10 +33,15 @@
     border: 1px solid var(--text);
     background: var(--background);
     color: var(--text);
-    font-size: 24px;
+    font-size: 22px;
     font-weight: 600;
     line-height: 1;
-    box-shadow: 0 3px 0 var(--text); /* hard ink shadow: the key stands up */
+
+    /* The coloured tab at the bottom is an INSET SHADOW, not a border: where two borders of different
+       width and colour meet, the browser cuts the corner diagonally and the tab looked like a trapezoid. */
+    --strip: inset 0 -7px 0 var(--belt), inset 0 -8px 0 var(--text); /* tab + a thin ink line above it */
+    --lift: 0 3px 0 var(--text);                                       /* hard ink shadow: the key stands up */
+    box-shadow: var(--strip), var(--lift);
 }
 
 /* Belt colour, and the text colour that stays readable on it */
@@ -48,22 +53,19 @@
 .belt[data-belt="Brown"]  { --belt: var(--belts-brown);  --on-belt: var(--background); }
 .belt[data-belt="Black"]  { --belt: var(--belts-black);  --on-belt: var(--background); }
 
-/* off = outlined with a colour strip, included/selected = filled with the belt colour */
-.belt[data-state="off"] .face {
-    border-bottom: 7px solid var(--belt);
-}
-
+/* off = outlined with a colour tab, included/selected = filled with the belt colour (no tab needed) */
 .belt[data-state="included"] .face,
 .belt[data-state="selected"] .face {
+    --strip: inset 0 0 0 0 transparent;
     background: var(--belt);
     color: var(--on-belt);
 }
 
 /* the chosen belt is pressed down into the page */
 .belt[data-state="selected"] .face {
+    --lift: 0 0 0 var(--text);
     border-width: 2px;
     transform: translateY(3px);
-    box-shadow: 0 0 0 var(--text);
 }
 
 .belt:disabled {
@@ -76,8 +78,8 @@
 }
 
 .belt:not(:disabled):active .face {
+    --lift: 0 0 0 var(--text);
     transform: translateY(3px);
-    box-shadow: 0 0 0 var(--text);
 }
 
 .belt:focus-visible .face,
@@ -88,8 +90,8 @@
 
 @media (hover: hover) {
     .belt:not(:disabled):not([data-state="selected"]):hover .face {
+        --lift: 0 4px 0 var(--text);
         transform: translateY(-1px);
-        box-shadow: 0 4px 0 var(--text);
     }
 }
 

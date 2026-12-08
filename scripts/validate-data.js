@@ -2,10 +2,12 @@
 // Errors fail the run (exit code 1); warnings are printed but do not.
 import { readFileSync } from 'node:fs'
 import process from 'node:process'
+import { BELTS as BELT_DEFS } from '../src/Data/belts.js'
 
 const FILE = new URL('../src/Data/techniques.json', import.meta.url)
 const CATEGORIES = ['Nage-waza', 'Ne-waza']
-const BELTS = ['Yellow', 'Orange', 'Green', 'Blue', 'Brown', 'Black', 'Not graded']
+// Allowed values come from the app's own belt list, so a new belt is accepted automatically.
+const BELTS = [...BELT_DEFS.map((b) => b.name), 'Not graded']
 const TEXT_FIELDS = ['nameEN', 'nameJP', 'category', 'beltLvl', 'description', 'youtubeID']
 
 // Same idea as normalize() in Library.jsx: names the search treats as equal count as duplicates.

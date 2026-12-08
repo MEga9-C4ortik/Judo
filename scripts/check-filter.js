@@ -7,6 +7,7 @@ import process from 'node:process'
 
 const techniques = JSON.parse(readFileSync(new URL('../src/Data/techniques.json', import.meta.url), 'utf8'))
 
+// Independent oracle: when you add a belt to src/Data/belts.js, add it here too (lowest rank first).
 const ORDER = ['White', 'Yellow', 'Orange', 'Green', 'Blue', 'Brown', 'Black']
 const norm = (s) => s.toLowerCase().replace(/[\s-]/g, '')
 const rank = (t) => ORDER.indexOf(t.beltLvl) // -1 = not one of the six belts: hidden everywhere
@@ -32,12 +33,12 @@ async function main() {
     return
   }
 
-  const f = (opts) => filterTechniques(techniques, { query: '', category: '', beltIndex: 5, includeLower: true, ...opts })
+  const f = (opts) => filterTechniques(techniques, { query: '', category: '', beltIndex: ORDER.length - 1, includeLower: true, ...opts })
   const tests = []
   const test = (name, fn) => tests.push([name, fn])
 
   test('BELTS lists Yellow..Black in order, each with a kanji', () =>
-    Array.isArray(BELTS) && BELTS.length === 6 &&
+    Array.isArray(BELTS) && BELTS.length === ORDER.length &&
     BELTS.every((b, i) => b.name === ORDER[i] && typeof b.kanji === 'string' && b.kanji.length > 0))
 
   ORDER.forEach((name, i) => {
