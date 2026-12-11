@@ -4,68 +4,43 @@
   --background: #f5f0e8;      /* page background */
   --surface: #fff;            /* navbar, menus, inputs, cards, panels */
   --text: #1a1612;            /* main text */
-  --text-soft: #514438;       /* secondary text (Japanese name) */
   --text-muted: #6b5e52;      /* descriptions, labels */
-  --text-strong: #000;        /* strongest text (selected belt label) */
   --border-strong: #000;      /* navbar underline */
   --divider: #e8e0d5;         /* separators in the mobile menu */
   --font-body: 'Noto Serif JP', serif;  /* common font family*/
 
 
   --accent: #c0392b;
-  --accent-hover: #a1291d;    /* darker accent for hover */
-  --on-accent: #fff;          /* text on an accent background */
-  --accent-tint: rgba(192, 57, 43, 0.07);
   --accent-border: rgba(192, 57, 43, 0.35);
-  --accent-border-faint: rgba(192, 57, 43, 0.2);
   --accent-ring: rgba(192, 57, 43, 0.15);
   --shadow: rgba(0, 0, 0, 0.3);
 
+  /* Fixed colours: they do not change with the theme (belt faces, dots) */
+  --ink: #1a1612;
+  --paper: #f5f0e8;
+  --dot-ring: rgba(26, 22, 18, 0.35);
+
   --belts-white: #ffffff;
-  --belts-white-bg: rgba(255, 255, 255, 1);
-  --belts-white-border: rgba(189,195,199,0.7);
-  --belts-white-text: #34495e;
   
   --belts-yellow: #f4d03f;
-  --belts-yellow-bg: rgba(244,208,63,0.18);
-  --belts-yellow-border: rgba(244,208,63,0.6);
-  --belts-yellow-text: #6b5410;
 
   --belts-orange: #e67e22;
-  --belts-orange-bg: rgba(230,126,34,0.12);
-  --belts-orange-border: rgba(230,126,34,0.5);
-  --belts-orange-text: #8a4a12;
 
   --belts-green: #58aa5c;
-  --belts-green-bg: rgba(88,170,92,0.12);
-  --belts-green-border: rgba(88,170,92,0.5);
-  --belts-green-text: #2d6b31;
 
   --belts-blue: #3d7dcb;
-  --belts-blue-bg: rgba(61,125,203,0.12);
-  --belts-blue-border: rgba(61,125,203,0.5);
-  --belts-blue-text: #2c5c96;
 
   --belts-brown: #8b5a2b;
-  --belts-brown-bg: rgba(139,90,43,0.12);
-  --belts-brown-border: rgba(139,90,43,0.5);
-  --belts-brown-text: #6b4520;
 
   --belts-black: #1c1c1c;
-  --belts-black-bg: rgba(28,28,28,0.08);
-  --belts-black-border: rgba(28,28,28,0.5);
-  --belts-black-text: #1c1c1c;
 
-  --belts-not-graded-bg: rgba(107,94,82,0.10);
-  --belts-not-graded-border: rgba(107,94,82,0.5);
-  --belts-not-graded-text: #6b5e52;
 
   /* Typography: restored unchanged from the Vite template, will be cleaned up in the next step */
   font: 16px/145% system-ui, 'Segoe UI', Roboto, sans-serif;
   letter-spacing: 0.18px;
   color: var(--text);
 
-  color-scheme: light;
+  color-scheme: light dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -73,6 +48,24 @@
 
   @media (min-width: 1025px) {
     font-size: 18px;
+  }
+}
+
+/* Dark theme: follows the phone's setting. Same token names, different values ("ink and paper, inverted"). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #151210;
+    --surface: #1f1b18;
+    --text: #f3ece0;
+    --text-muted: #a99d8d;
+    --border-strong: #f3ece0;
+    --divider: #2f2924;
+    --accent: #e2604b;
+    --accent-border: rgba(226, 96, 75, 0.4);
+    --accent-ring: rgba(226, 96, 75, 0.25);
+    --shadow: rgba(0, 0, 0, 0.6);
+    --dot-ring: rgba(243, 236, 224, 0.5);
   }
 }
 

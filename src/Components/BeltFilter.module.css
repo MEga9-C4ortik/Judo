@@ -45,13 +45,13 @@
 }
 
 /* Belt colour, and the text colour that stays readable on it */
-.belt[data-belt="White"] { --belt: var(--belts-white); --on-belt: var(--text); }
-.belt[data-belt="Yellow"] { --belt: var(--belts-yellow); --on-belt: var(--text); }
-.belt[data-belt="Orange"] { --belt: var(--belts-orange); --on-belt: var(--text); }
-.belt[data-belt="Green"]  { --belt: var(--belts-green);  --on-belt: var(--text); }
-.belt[data-belt="Blue"]   { --belt: var(--belts-blue);   --on-belt: var(--text); }
-.belt[data-belt="Brown"]  { --belt: var(--belts-brown);  --on-belt: var(--background); }
-.belt[data-belt="Black"]  { --belt: var(--belts-black);  --on-belt: var(--background); }
+.belt[data-belt="White"] { --belt: var(--belts-white); --on-belt: var(--ink); }
+.belt[data-belt="Yellow"] { --belt: var(--belts-yellow); --on-belt: var(--ink); }
+.belt[data-belt="Orange"] { --belt: var(--belts-orange); --on-belt: var(--ink); }
+.belt[data-belt="Green"]  { --belt: var(--belts-green);  --on-belt: var(--ink); }
+.belt[data-belt="Blue"]   { --belt: var(--belts-blue);   --on-belt: var(--ink); }
+.belt[data-belt="Brown"]  { --belt: var(--belts-brown);  --on-belt: var(--paper); }
+.belt[data-belt="Black"]  { --belt: var(--belts-black);  --on-belt: var(--paper); }
 
 /* off = outlined with a colour tab, included/selected = filled with the belt colour (no tab needed) */
 .belt[data-state="included"] .face,

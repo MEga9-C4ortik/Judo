@@ -28,11 +28,11 @@
   height: 10px;
   border-radius: 50%;
   background: var(--text-muted);
+  box-shadow: inset 0 0 0 1px var(--dot-ring); /* white and black dots would vanish on one of the two pages */
 }
 
 .dot[data-belt="White"] {
   background: var(--belts-white);
-  box-shadow: inset 0 0 0 1px var(--text); /* a white dot would vanish on the cream page */
 }
 
 .dot[data-belt="Yellow"] {

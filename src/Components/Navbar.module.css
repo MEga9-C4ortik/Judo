@@ -141,3 +141,10 @@
         font-size: 20px;
     }
 }
+
+/* The shield's black outline is invisible on a dark page: a 1px cream outline (it follows the logo's shape) brings it back. */
+@media (prefers-color-scheme: dark) {
+    .logoImg {
+        filter: drop-shadow(1px 0 0 var(--text)) drop-shadow(-1px 0 0 var(--text)) drop-shadow(0 1px 0 var(--text)) drop-shadow(0 -1px 0 var(--text));
+    }
+}
