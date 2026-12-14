@@ -40,7 +40,7 @@
   letter-spacing: 0.18px;
   color: var(--text);
 
-  color-scheme: light dark;
+  color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -51,22 +51,21 @@
   }
 }
 
-/* Dark theme: follows the phone's setting. Same token names, different values ("ink and paper, inverted"). */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --background: #151210;
-    --surface: #1f1b18;
-    --text: #f3ece0;
-    --text-muted: #a99d8d;
-    --border-strong: #f3ece0;
-    --divider: #2f2924;
-    --accent: #e2604b;
-    --accent-border: rgba(226, 96, 75, 0.4);
-    --accent-ring: rgba(226, 96, 75, 0.25);
-    --shadow: rgba(0, 0, 0, 0.6);
-    --dot-ring: rgba(243, 236, 224, 0.5);
-  }
+/* Dark theme. The script in index.html sets data-theme on <html> before the first paint:
+   the saved choice, or else the phone's setting. Same token names, different values ("ink and paper, inverted"). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #151210;
+  --surface: #1f1b18;
+  --text: #f3ece0;
+  --text-muted: #a99d8d;
+  --border-strong: #f3ece0;
+  --divider: #2f2924;
+  --accent: #e2604b;
+  --accent-border: rgba(226, 96, 75, 0.4);
+  --accent-ring: rgba(226, 96, 75, 0.25);
+  --shadow: rgba(0, 0, 0, 0.6);
+  --dot-ring: rgba(243, 236, 224, 0.5);
 }
 
 *, *::before, *::after {

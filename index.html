@@ -4,8 +4,21 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f0e8" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151210" />
+    <meta name="theme-color" content="#f5f0e8" />
+    <script>
+      // Runs before the first paint, so the page never flashes the wrong theme.
+      // Saved choice ("light" / "dark") first, otherwise the phone's setting.
+      (function () {
+        var theme;
+        try { theme = localStorage.getItem('theme'); } catch (e) { /* storage blocked: fall through */ }
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#151210' : '#f5f0e8');
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200..900&display=swap" rel="stylesheet">
