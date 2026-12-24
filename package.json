@@ -9,6 +9,8 @@
     "lint": "eslint .",
     "validate": "node scripts/validate-data.js",
     "check:filter": "node scripts/check-filter.js",
+    "validate:clubs": "node scripts/validate-clubs.js",
+    "check:week": "node scripts/check-week.js",
     "preview": "vite preview"
   },
   "dependencies": {

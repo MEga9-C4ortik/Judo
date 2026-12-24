@@ -1,0 +1,32 @@
+{
+  "id": "uni",
+  "name": "Example University Judo Club",
+  "shortName": "Uni",
+  "order": 1,
+  "summary": "Student club open to beginners. Bring a water bottle; a judogi is not needed for the first sessions.",
+  "venue": {
+    "name": "Sports Complex, Dojo (2nd floor)",
+    "address": "Jalan Example 1, 47500 Subang Jaya, Selangor",
+    "mapsUrl": "https://maps.app.goo.gl/example"
+  },
+  "sessions": [
+    { "day": "Monday", "start": "19:00", "end": "20:30", "level": "All levels", "coachId": "coach-a" },
+    { "day": "Wednesday", "start": "19:00", "end": "20:30", "level": "All levels", "coachId": "coach-a" },
+    { "day": "Friday", "start": "17:30", "end": "19:00", "level": "Beginners", "coachId": "coach-b", "note": "No session on public holidays" }
+  ],
+  "trainers": [
+    { "id": "coach-a", "name": "Coach A", "rank": "3rd dan", "bio": "Trains the club since 2015." },
+    { "id": "coach-b", "name": "Coach B", "rank": "1st dan", "bio": "Leads the beginners' group." }
+  ],
+  "join": {
+    "steps": ["Message us on WhatsApp.", "Come to the first session in sports clothes.", "Pay the semester fee after the trial."],
+    "fee": "RM 60 per semester",
+    "trial": "The first two sessions are free."
+  },
+  "contacts": [
+    { "type": "instagram", "label": "@example_uni_judo", "href": "https://www.instagram.com/example_uni_judo" },
+    { "type": "whatsapp", "label": "WhatsApp", "href": "https://wa.me/60123456789" },
+    { "type": "email", "label": "club@example.edu", "href": "mailto:club@example.edu" }
+  ],
+  "updatedAt": "2026-12-20"
+}
