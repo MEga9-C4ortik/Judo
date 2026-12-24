@@ -12,7 +12,7 @@ function Navbar() {
             <Link to="/" className={styles.logo}>
                 <img className={styles.logoImg} src={logo} alt="Sunway Judo Club, home" width={148} height={256} />
 
-                <span className={styles.logoText}>Sunway Judo Club</span>
+                <span className={styles.logoText}>Judo Library</span>
             </Link>
 
             <div className={styles.actions}>
