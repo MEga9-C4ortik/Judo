@@ -47,14 +47,14 @@ function checkUrl(where, href, { scheme, hosts }) {
   if (hosts && !hosts.includes(url.hostname)) warn(where, `unexpected host "${url.hostname}" (expected ${hosts.join(' / ')})`)
 }
 
-const clubsDir = join(BASE, 'clubs')
+const clubsDir = join(BASE, 'Clubs')
 const files = existsSync(clubsDir) ? readdirSync(clubsDir).filter((f) => f.endsWith('.json')).sort() : []
 if (files.length === 0) warn(clubsDir, 'no club files yet: copy docs/examples/clubs/*.json there and fill them in')
 const ids = new Set()
 const shortNames = new Set()
 
 for (const f of files) {
-  const where = `clubs/${f}`
+  const where = `Clubs/${f}`
   const club = read(join(clubsDir, f))
   if (!club) continue
   scanTodo(where, club)
