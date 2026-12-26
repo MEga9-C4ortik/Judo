@@ -1,0 +1,40 @@
+{
+  "id": "mugen",
+  "name": "MUGEN Training",
+  "shortName": "MUGEN",
+  "order": 2,
+  "summary": "Adult and kids classes, with a free trial session.",
+  "venue": {
+    "name": "TODO venue name",
+    "address": "TODO street address",
+    "mapsUrl": "https://maps.app.goo.gl/TODO"
+  },
+  "sessions": [
+    { "day": "Tuesday", "start": "20:00", "end": "21:30", "level": "Beginners’ class" },
+    { "day": "Wednesday", "start": "16:30", "end": "17:00", "level": "Strength and conditioning" },
+    { "day": "Wednesday", "start": "17:00", "end": "18:00", "level": "Normal kids’ class" },
+    { "day": "Wednesday", "start": "20:00", "end": "22:00", "level": "All levels" },
+    { "day": "Friday", "start": "17:00", "end": "18:00", "level": "Normal kids’ class" },
+    { "day": "Friday", "start": "18:15", "end": "19:15", "level": "Advanced kids’ class" },
+    { "day": "Friday", "start": "20:00", "end": "22:00", "level": "All levels" },
+    { "day": "Saturday", "start": "11:00", "end": "12:00", "level": "Normal kids’ class" },
+    { "day": "Saturday", "start": "13:30", "end": "14:00", "level": "Strength and conditioning" },
+    { "day": "Saturday", "start": "14:00", "end": "15:00", "level": "Advanced kids’ class" },
+    { "day": "Sunday", "start": "11:00", "end": "12:00", "level": "Normal kids’ class" },
+    { "day": "Sunday", "start": "12:00", "end": "12:30", "level": "Strength and conditioning" },
+    { "day": "Sunday", "start": "12:30", "end": "13:30", "level": "Advanced kids’ class" },
+    { "day": "Sunday", "start": "13:30", "end": "15:30", "level": "Open mat" }
+  ],
+  "trainers": [
+    { "id": "head-coach", "name": "TODO coach name", "rank": "TODO rank", "bio": "TODO" }
+  ],
+  "join": {
+    "steps": ["Message Joyce to book a free trial session."],
+    "fee": "TODO fee",
+    "trial": "Free trial session."
+  },
+  "contacts": [
+    { "type": "phone", "label": "Joyce: +60 13-286 0128", "href": "tel:+60132860128" }
+  ],
+  "updatedAt": "2026-12-24"
+}
