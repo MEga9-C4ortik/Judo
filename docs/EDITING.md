@@ -4,12 +4,12 @@ You do not need to install anything or write code. All club information lives in
 
 ## Where things are
 
-| What | File |
-| --- | --- |
-| University club: schedule, coaches, how to join, contacts | `src/Data/clubs/uni.json` |
-| Private club: the same | `src/Data/clubs/private.json` |
-| FAQ and dojo etiquette (shared) | `src/Data/about.json` |
-| Examples with every field explained by example | `docs/examples/` |
+| What | File                          |
+| --- |-------------------------------|
+| University club: schedule, coaches, how to join, contacts | `src/Data/clubs/uni.json`     |
+| Private club: the same | `src/Data/Clubs/private.json` |
+| FAQ and dojo etiquette (shared) | `src/Data/about.json`         |
+| Examples with every field explained by example | `docs/examples/`              |
 
 A new club is a new file in `src/Data/clubs/`. Nothing else has to change.
 

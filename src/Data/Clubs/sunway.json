@@ -1,0 +1,29 @@
+{
+  "id": "sunway",
+  "name": "Sunway University Judo Club",
+  "shortName": "Sunway",
+  "order": 1,
+  "summary": "Student club open to beginners. Bring a water bottle; a judogi is not needed for the first sessions.",
+  "venue": {
+    "name": "Sunway uni foyer: in Front of Fresko and Grand Piano/ In front of iLabs",
+    "address": "No. 5, Jalan Universiti, Bandar Sunway, 47500 Petaling Jaya, Selangor Darul Ehsan, Malaysia",
+    "mapsUrl": "https://www.google.com/maps/place/%D0%A3%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82+%D0%A1%D0%B0%D0%BD%D1%83%D1%8D%D0%B9/data=!4m7!3m6!1s0x31cc4c8f5d98b46d:0xed55e2cca5c2d394!8m2!3d3.0668354!4d101.6039037!16s%2Fg%2F1214s3ts!19sChIJbbSYXY9MzDERlNPCpcziVe0?authuser=0&hl=ru&g_ep=EgoyMDI2MTIxNi4wIJJjKgBIAVAD&rclk=1"
+  },
+  "sessions": [
+    { "day": "Monday", "start": "18:30", "end": "20:30", "level": "All levels", "coachId": "Nigel" },
+    { "day": "Thursday", "start": "18:30", "end": "20:30", "level": "All levels", "coachId": "Nigel" }
+  ],
+  "trainers": [
+    { "id": "Nigel", "name": "Nigel Koh", "rank": "3rd dan", "bio": "Practising Judo since 1998, he brings decades of elite experience to the club" }
+  ],
+  "join": {
+    "steps": ["Message us on WhatsApp or Instagram.", "Come to the first session in sports clothes."],
+    "fee": "RM 60-100 per semester",
+    "trial": "We have free trial trainings"
+  },
+  "contacts": [
+    { "type": "instagram", "label": "@sunwayjudo", "href": "https://www.instagram.com/sunwayjudo/" },
+    { "type": "whatsapp", "label": "WhatsApp", "href": "https://wa.me/60146552515" }
+  ],
+  "updatedAt": "2026-12-27"
+}

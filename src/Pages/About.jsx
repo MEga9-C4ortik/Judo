@@ -29,9 +29,16 @@ function About() {
                                         <li key={`${s.clubId}-${s.start}-${s.end}`}
                                             className={styles.session}
                                         >
-                                            <span className={styles.time}>{s.start - s.end}</span>
-                                            <span className={styles.clubTag}>{s.club}</span>
-                                            <span className={styles.level}>{s.level}</span>
+                                            <span className={styles.time}>
+                                                {s.start} – {s.end}
+                                            </span>
+                                            <span className={styles.clubTag}
+                                                  data-slot={indexOfClub(s.clubId)}>
+                                                {s.club}
+                                            </span>
+                                            <span className={styles.level}>
+                                                {s.level}
+                                            </span>
                                         </li>
                                     ))}
                                 </ul>
