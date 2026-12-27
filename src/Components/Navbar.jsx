@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import styles from './Navbar.module.css'
-import logo from "../assets/logo.png";
+import logoSunway from "../assets/SUJ_logo_nobg.png.png";
+import logoMugen from "../assets/Mugen_logo_light.png";
 import ThemeToggle from "./ThemeToggle.jsx";
 
 function Navbar() {
@@ -10,9 +11,10 @@ function Navbar() {
     return (
         <nav className={styles.navbar}>
             <Link to="/" className={styles.logo}>
-                <img className={styles.logoImg} src={logo} alt="Sunway Judo Club, home" width={148} height={256} />
+                <img className={styles.logoImg} src={logoSunway} alt="Sunway Judo Club, home" width={148} height={256} />
+                <img className={styles.logoImg} src={logoMugen} alt="Mugen Judo Club, home" width={148} height={256} />
 
-                <span className={styles.logoText}>Sunway Judo Club</span>
+                <span className={styles.logoText}>Library</span>
             </Link>
 
             <div className={styles.actions}>
