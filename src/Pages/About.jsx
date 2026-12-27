@@ -7,7 +7,7 @@ const modules = import.meta.glob("../Data/Clubs/*.json", {
 });
 const clubs = Object.values(modules).sort((a, b) => a.order - b.order);
 
-const indexOfClub = (name) => clubs.findIndex((c) => c.name === name)
+const indexOfClub = (id) => clubs.findIndex((c) => c.id === id)
 
 function About() {
     const week = buildWeek(clubs);
