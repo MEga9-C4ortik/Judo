@@ -1,11 +1,17 @@
 /* About page. Structure (see About.jsx):
-   main.page > h1.title, then sections: section.block > h2.blockTitle + content.
-   "This week": ol.week > li.day > h3.dayName + ul.sessions > li.session (span.time, span.clubTag, span.level, span.place)
-   One section.block per club: p.text, h3.subTitle, p.address, a.action, ul.trainers > li.trainer, ol.steps, p.fee, ul.contacts > li > a.contact, p.updated
-   FAQ: details.faqItem > summary + p.answer      Etiquette: ul.rules > li.rule > span.ruleTitle + p.ruleText */
+   main.page > h1.title, then:
+     section.block.wide  "Schedule": div.filter (button.filterBtn > span.swatch) + ol.week > li.day > h3.dayName
+                         + ul.sessions > li.session (span.time, span.clubTag, span.level, span.note)
+     div.columns > section.col per club: p.text, h3.subTitle, p.address, a.action, ul.trainers > li.trainer,
+                         ol.steps, p.fee, ul.contacts > li > a.contact, p.updated
+     div.columns > section.col  FAQ: details.faqItem > summary + p.answer
+                    section.col  Etiquette: ul.rules > li.rule > span.ruleTitle + p.ruleText
+   Layout: everything is left-aligned in a 1100px container. div.columns is a grid that puts its
+   sections side by side when there is room (320px minimum per column) and stacks them on a phone.
+   From 1024px the week becomes 7 columns. */
 
 .page {
-    max-width: 720px;
+    max-width: 1100px;
     margin: 0 auto;
     padding: 16px 16px 48px;
     text-align: left;
@@ -19,7 +25,24 @@
 }
 
 .block {
+    max-width: 720px;
+    margin: 32px 0 0;
+}
+
+.wide {
+    max-width: 1100px;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 32px;
     margin-top: 32px;
+}
+
+.col {
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .blockTitle {
@@ -127,9 +150,54 @@
 }
 
 .level,
-.place {
+.note {
     font-size: 14px;
     color: var(--text-muted);
+}
+
+/* ---- Club filter ---- */
+
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.filterBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--text);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.filterBtn[aria-pressed="true"] {
+    background: var(--text);
+    color: var(--background);
+}
+
+/* Same shapes as .clubTag; currentColor follows the pressed/unpressed colours */
+.swatch {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+}
+
+.swatch[data-slot="0"] {
+    background: currentColor;
+}
+
+.swatch[data-slot="2"] {
+    border-style: dashed;
 }
 
 /* ---- Clubs ---- */
@@ -260,6 +328,7 @@
 
 .action:focus-visible,
 .contact:focus-visible,
+.filterBtn:focus-visible,
 .faqItem summary:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -267,7 +336,8 @@
 
 @media (hover: hover) {
     .action:hover,
-    .contact:hover {
+    .contact:hover,
+    .filterBtn[aria-pressed="false"]:hover {
         color: var(--accent);
         border-color: var(--accent);
     }
@@ -283,5 +353,38 @@
     .page {
         padding: 24px 20px 64px;
     }
+}
 
+/* Wide screens: the week becomes 7 columns, one card per day */
+@media (min-width: 1024px) {
+    .week {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .day {
+        padding: 12px;
+        border: 1px solid var(--divider);
+        background: var(--surface);
+    }
+
+    .dayName {
+        margin-bottom: 8px;
+    }
+
+    .session {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 10px 0;
+    }
+
+    .session + .session {
+        border-top: 1px solid var(--divider);
+    }
+
+    .time {
+        min-width: 0;
+    }
 }
