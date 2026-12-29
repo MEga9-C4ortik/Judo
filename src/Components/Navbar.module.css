@@ -22,8 +22,16 @@
 
 .logoImg {
     display: block;
-    height: 52px; /* fixed size: it no longer follows the window height (it used to be 11vh) */
     width: auto;  /* the width/height attributes in the JSX keep the proportions */
+}
+
+/* Sizes are set per logo SHAPE: a square mark at the same height looks much heavier than a tall narrow one */
+.logoTall {
+    height: 52px;
+}
+
+.logoSquare {
+    height: 40px;
 }
 
 .logoText {
@@ -111,8 +119,12 @@
         height: 84px;
     }
 
-    .logoImg {
-        height: 82px;
+    .logoTall {
+        height: 64px;
+    }
+
+    .logoSquare {
+        height: 50px;
     }
 
     .burger {
@@ -148,7 +160,7 @@
 }
 
 /* The shield's black outline is invisible on a dark page: a 1px cream outline (it follows the logo's shape) brings it back. */
-:root[data-theme="dark"] .logoImg {
+:root[data-theme="dark"] .darkOutline {
     filter: drop-shadow(1px 0 0 var(--text)) drop-shadow(-1px 0 0 var(--text)) drop-shadow(0 1px 0 var(--text)) drop-shadow(0 -1px 0 var(--text));
 }
 
